@@ -176,8 +176,9 @@
     .keypad{
       direction:ltr;
       display:grid;
-      grid-template-columns:repeat(5,1fr);
+      grid-template-columns:repeat(4,minmax(0,1fr));
       gap:8px;
+      width:100%;
     }
 
     .keypad button,
@@ -195,8 +196,9 @@
     }
 
     .keypad button{
+      width:100%;
       font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      font-size:1.15rem;
+      font-size:1.12rem;
     }
 
     .keypad button:hover,
@@ -213,6 +215,12 @@
     .keypad .erase{
       color:#ffd5db;
       background:rgba(255,179,189,.07);
+    }
+
+    .keypad .wide{
+      grid-column:span 2;
+      font-family:Tahoma,Arial,sans-serif;
+      font-size:1rem;
     }
 
     .actions{
@@ -265,18 +273,31 @@
         text-align:center;
       }
       #expression{
-        min-height:62px;
-        font-size:clamp(1.45rem,9vw,2.1rem);
+        min-height:58px;
+        font-size:clamp(1.35rem,8vw,1.9rem);
         padding:12px 8px;
       }
+      .counter{
+        font-size:.86rem;
+      }
       .keypad{
-        grid-template-columns:repeat(4,1fr);
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:7px;
       }
       .keypad button{
-        min-height:50px;
+        min-height:46px;
+        padding:8px 4px;
+        font-size:1.02rem;
+      }
+      .keypad .wide{
+        grid-column:span 2;
+      }
+      .actions{
+        gap:8px;
       }
       .actions button{
-        min-height:48px;
+        min-height:46px;
+        padding:10px 8px;
       }
       .status{width:100%}
     }
@@ -317,25 +338,26 @@
         <button type="button" data-value="7">7</button>
         <button type="button" data-value="8">8</button>
         <button type="button" data-value="9">9</button>
-        <button type="button" class="operator" data-value="+">+</button>
         <button type="button" class="erase" data-action="backspace">⌫</button>
 
         <button type="button" data-value="4">4</button>
         <button type="button" data-value="5">5</button>
         <button type="button" data-value="6">6</button>
-        <button type="button" class="operator" data-value="-">−</button>
-        <button type="button" class="operator" data-value="(">(</button>
+        <button type="button" class="operator" data-value="+">+</button>
 
         <button type="button" data-value="1">1</button>
         <button type="button" data-value="2">2</button>
         <button type="button" data-value="3">3</button>
-        <button type="button" class="operator" data-value="*">×</button>
-        <button type="button" class="operator" data-value=")">)</button>
+        <button type="button" class="operator" data-value="-">−</button>
 
+        <button type="button" class="operator" data-value="(">(</button>
         <button type="button" data-value="0">0</button>
+        <button type="button" class="operator" data-value=")">)</button>
+        <button type="button" class="operator" data-value="*">×</button>
+
         <button type="button" data-value=".">.</button>
         <button type="button" class="operator" data-value="/">÷</button>
-        <button type="button" class="erase" data-action="clear">مسح</button>
+        <button type="button" class="erase wide" data-action="clear">مسح</button>
       </div>
 
       <div class="actions">
