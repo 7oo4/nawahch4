@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>التحدي 4 — اصنع معادلة ناتجها 60</title>
   <style>
     :root{
@@ -19,10 +19,14 @@
       --shadow:0 24px 70px rgba(0,0,0,.45);
     }
 
-    *{box-sizing:border-box}
+    *{
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+    }
 
     html,body{
       min-height:100%;
+      -webkit-text-size-adjust:100%;
       margin:0;
       font-family:Tahoma, Arial, "Segoe UI", system-ui, sans-serif;
       color:var(--text);
@@ -139,6 +143,7 @@
 
     #expression{
       width:100%;
+      touch-action:manipulation;
       min-width:0;
       border:1px solid rgba(255,255,255,.18);
       border-radius:18px;
@@ -175,6 +180,7 @@
 
     .keypad{
       direction:ltr;
+      touch-action:manipulation;
       display:grid;
       grid-template-columns:repeat(4,minmax(0,1fr));
       gap:8px;
@@ -183,6 +189,10 @@
 
     .keypad button,
     .actions button{
+      touch-action:manipulation;
+      -ms-touch-action:manipulation;
+      user-select:none;
+      -webkit-user-select:none;
       border:1px solid rgba(255,255,255,.16);
       border-radius:14px;
       min-height:48px;
@@ -604,6 +614,22 @@
         setMessage("");
         updateCounter();
       }
+
+      // Prevent double-tap and double-click zoom inside the calculator.
+      const calculatorSurface = document.querySelector(".challenge-card");
+
+      calculatorSurface.addEventListener("dblclick", event => {
+        event.preventDefault();
+      }, { passive: false });
+
+      let lastTouchEnd = 0;
+      calculatorSurface.addEventListener("touchend", event => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 320) {
+          event.preventDefault();
+        }
+        lastTouchEnd = now;
+      }, { passive: false });
 
       keypad.addEventListener("click", event => {
         const button = event.target.closest("button");
